@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import AstroPWA from "@vite-pwa/astro";
+import pwa from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
@@ -81,7 +81,7 @@ export default defineConfig({
       }
     })
   },
-  integrations: [AstroPWA(), mdx({}), react()],
+  integrations: [pwa(), mdx({}), react()],
   // Process images with sharp: https://docs.astro.build/en/guides/assets/#using-sharp
   image: {
     service: {
