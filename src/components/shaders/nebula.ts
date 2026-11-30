@@ -80,6 +80,7 @@ const octaves = {
 // ── inlined helpers (only what this effect uses) ──
 // `Node<"vecN">` is the swizzle-able proxied node type (it carries .x/.toVar/
 // .mul extensions); bare `Node` does not, so always parameterize it.
+// oxlint-disable-next-line new-cap -- `Fn` is the three/tsl API name
 const hash21 = Fn(([p_in]: [Node<"vec2">]): Node<"float"> => {
   const p = fract(mul(p_in, vec2(0.3183099, 0.3678794)));
   const p2 = add(p, 0.1).toVar();
@@ -89,23 +90,26 @@ const hash21 = Fn(([p_in]: [Node<"vec2">]): Node<"float"> => {
 
 const fbm = (
   p: Node<"vec3">,
-  octaves = 4,
+  octaveCount = 4,
   lacunarity = 2.0,
   gain = 0.5
-): Node<"float"> => mx_fractal_noise_float(p, octaves, lacunarity, gain);
+): Node<"float"> => mx_fractal_noise_float(p, octaveCount, lacunarity, gain);
 
 const fbm01 = (
   p: Node<"vec3">,
-  octaves = 4,
+  octaveCount = 4,
   lacunarity = 2.0,
   gain = 0.5
-): Node<"float"> => add(mul(fbm(p, octaves, lacunarity, gain), 0.5), 0.5);
+): Node<"float"> => add(mul(fbm(p, octaveCount, lacunarity, gain), 0.5), 0.5);
 
 const screenPos = (): Node<"vec2"> =>
   mul(sub(screenUV, 0.5), vec2(div(screenSize.x, screenSize.y), 1));
 
+const pix = (): Node<"vec2"> => mul(screenUV, screenSize);
+
 // HSV → RGB (smooth, branchless). Used to give each star its own subtle hue,
 // like the previous shader's warm/cool star variation.
+// oxlint-disable-next-line new-cap -- `Fn` is the three/tsl API name
 const hsv2rgb = Fn(([c]: [Node<"vec3">]): Node<"vec3"> => {
   const p = abs(
     sub(mul(fract(add(c.xxx, vec3(1.0, 2.0 / 3.0, 1.0 / 3.0))), 6.0), 3.0)
@@ -130,7 +134,6 @@ const u = {
 };
 
 const buildColorNode = (): Node<"vec3"> => {
-  const pix = (): Node<"vec2"> => mul(screenUV, screenSize);
   const t = mul(time, u.speed);
   const p = mul(screenPos(), u.scale);
 
@@ -184,7 +187,7 @@ const buildColorNode = (): Node<"vec3"> => {
 
 const canvas = document.getElementById("shaders");
 if (!(canvas instanceof HTMLCanvasElement)) {
-  throw new Error("Nebula shader: #shaders canvas not found");
+  throw new TypeError("Nebula shader: #shaders canvas not found");
 }
 
 interface NebulaDevHandle {
