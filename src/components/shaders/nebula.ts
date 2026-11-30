@@ -184,7 +184,7 @@ const buildColorNode = (): Node<"vec3"> => {
 
 const canvas = document.getElementById("shaders");
 if (!(canvas instanceof HTMLCanvasElement)) {
-  throw new Error("Nebula shader: #shaders canvas not found");
+  throw new TypeError("Nebula shader: #shaders canvas not found");
 }
 
 interface NebulaDevHandle {
