@@ -19,16 +19,16 @@ const RECOVERY_FLAG = `sw-recovery-reloaded`;
 async function hasForeignCache(): Promise<boolean> {
   if (!(`caches` in window)) return false;
   const keys = await caches.keys();
-  for (const key of keys) {
-    const cache = await caches.open(key);
-    const requests = await cache.keys();
-    if (
-      requests.some((req) => new URL(req.url).pathname.startsWith(`/_next/`))
-    ) {
-      return true;
-    }
-  }
-  return false;
+  const matches = await Promise.all(
+    keys.map(async (key) => {
+      const cache = await caches.open(key);
+      const requests = await cache.keys();
+      return requests.some((req) =>
+        new URL(req.url).pathname.startsWith(`/_next/`)
+      );
+    })
+  );
+  return matches.includes(true);
 }
 
 async function recoverFromForeignWorker(): Promise<boolean> {
