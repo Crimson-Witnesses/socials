@@ -183,8 +183,12 @@ import Glow from "./glow.svg";
   <div class="sliders"></div>
   <div class="octaves"></div>
   <div class="colors"></div>
-  <div class="gpu">GPU: <span id="sc-gpu">—</span></div>
-  <button class="copy" type="button">Copy config to clipboard</button>
+  <div class="gpu">
+    GPU: <span id="sc-gpu">—</span>
+  </div>
+  <button class="copy" type="button">
+    Copy config to clipboard
+  </button>
 </section>
 
 <script>
@@ -338,7 +342,9 @@ import Glow from "./glow.svg";
       }
       const pal: Record<string, string> = {};
       for (const c of COLORS) {
-        pal[c.label.toLowerCase()] = toHex((u[c.key] as { value: ColorValue }).value);
+        pal[c.label.toLowerCase()] = toHex(
+          (u[c.key] as { value: ColorValue }).value
+        );
       }
       const text = JSON.stringify(
         { config: cfg, palette: pal, octaves: nebula.octaves },
