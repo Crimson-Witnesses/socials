@@ -83,4 +83,5 @@ cypress/e2e/build
 .vercel
 
 # Claude Code local config
-.claude
+.claude/*
+!.claude/skills/
