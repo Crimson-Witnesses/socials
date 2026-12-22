@@ -30,7 +30,7 @@ const { headings } = Astro.props;
       .forEach((section) => {
         observer.observe(section);
       });
-    
+
     const dialog = document.querySelector<HTMLDialogElement>("#toc-drawer");
     const openButton = document.querySelector<HTMLButtonElement>("#toc-open");
     const closeButton = document.querySelector<HTMLButtonElement>("#toc-close");
@@ -60,7 +60,7 @@ const { headings } = Astro.props;
         openButton?.setAttribute("aria-expanded", "false");
       })
     );
-  })
+  });
 </script>
 
 <style is:global>
@@ -265,7 +265,8 @@ const { headings } = Astro.props;
     @media screen and (max-width: 522px) {
       width: stretch;
       padding-block: calc(32px + env(safe-area-inset-top)) 32px;
-      padding-inline: calc(32px + env(safe-area-inset-left)) calc(32px + env(safe-area-inset-right));
+      padding-inline: calc(32px + env(safe-area-inset-left))
+        calc(32px + env(safe-area-inset-right));
 
       section .scrollable {
         width: stretch;
@@ -303,21 +304,19 @@ const { headings } = Astro.props;
 
 <aside id="toc">
   <section class="container">
-    {
-      headings?.length ? (
-        <nav class="scrollable">
-          <h2>On this page</h2>
-          <hr />
-          <ul class="headings">
-            {headings.map((heading) => (
-              <li style={{ "--depth": heading.depth }}>
-                <a href={"#" + heading.slug}>{heading.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null
-    }
+    {headings?.length ? (
+      <nav class="scrollable">
+        <h2>On this page</h2>
+        <hr />
+        <ul class="headings">
+          {headings.map((heading) => (
+            <li style={{ "--depth": heading.depth }}>
+              <a href={"#" + heading.slug}>{heading.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ) : null}
   </section>
 </aside>
 
@@ -330,18 +329,16 @@ const { headings } = Astro.props;
   </header>
   <hr />
   <section>
-    {
-      headings?.length ? (
-        <nav class="scrollable">
-          <ul class="headings">
-            {headings.map((heading) => (
-              <li style={{ "--depth": heading.depth }}>
-                <a href={"#" + heading.slug}>{heading.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null
-    }
+    {headings?.length ? (
+      <nav class="scrollable">
+        <ul class="headings">
+          {headings.map((heading) => (
+            <li style={{ "--depth": heading.depth }}>
+              <a href={"#" + heading.slug}>{heading.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ) : null}
   </section>
 </dialog>

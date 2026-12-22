@@ -4,7 +4,7 @@ import Glow from "./glow.svg";
 export interface Props {
   readonly id: string;
   readonly url: string;
-};
+}
 
 const { id, url } = Astro.props;
 ---
@@ -87,15 +87,21 @@ const { id, url } = Astro.props;
 </style>
 
 <script>
-  import { track } from "@vercel/analytics"
+  import { track } from "@vercel/analytics";
 
-  document.querySelectorAll(`.socialLink`).forEach(el => {
-    track(el.id)
-  })
+  document.querySelectorAll(`.socialLink`).forEach((el) => {
+    track(el.id);
+  });
 </script>
 
 <li>
-  <a id={id} class="socialLink" href={url} target="_blank" rel="noopener noreferrer">
+  <a
+    id={id}
+    class="socialLink"
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
     <slot />
     <Glow />
   </a>
